@@ -50,6 +50,19 @@ Mobile Screens
 - Solution URL: [Github Link](https://github.com/issagoodlifeInc/multi-step-form.git)
 - Live Site URL: [Netlify Deploy](https://multistepsign.netlify.app/)
 
+## Fixes — TypeScript & accessibility (Nov 27, 2026)
+
+Work on branch `feature/multi-step-form-typescript` (not merged to master yet):
+
+- **TypeScript:** `app/page.jsx` → `app/page.tsx`, `app/layout.jsx` → `app/layout.tsx`, with typed plan / add-on / form data in `lib/form-data.ts` and typed validation in `lib/validation.ts`. Added `tsconfig.json`, `typescript` as a dev dependency, and `npm run typecheck` (`tsc --noEmit`, clean).
+- **Email validation:** now requires a TLD of at least 2 characters, so `a@b.c` and `ash@loremcompany` are rejected (same rule as the newsletter-signup fix).
+- **Step navigation:** the sidebar and mobile step numbers are now real buttons that jump back to any step already visited; future steps stay disabled. Steps 2–4 are now real `<form>`s, so Enter advances the form.
+- **Progress saved:** the form saves to `localStorage` as you go and restores on refresh; confirming clears it, and the thank-you screen has a “Start a new subscription” reset.
+- **Contrast (WCAG AA):** grey body text 2.81:1 → 5.34:1, error red 4.02:1 → 4.84:1, sidebar step eyebrow 3.42:1 → 4.58:1 — same hues, darker shades.
+- **Removed dead file:** `index.html` was the unused starter template (no CSS, no script, not used by the Next.js app) and is deleted.
+
+See `FIX_REPORT.md` for the full before/after checks. To merge: `git fetch origin`, `git checkout feature/multi-step-form-typescript`, check it in a browser, then `git checkout master`, `git merge feature/multi-step-form-typescript`, `git push origin master`.
+
 ## My process
 
 ### Built with
