@@ -47,7 +47,7 @@ body {
   margin: 0;
   background: var(--blue-100);
   color: var(--blue-950);
-  width: min(var(--card-width), 100%);
+  width: 100%;
   font-size: 1rem;
   -webkit-font-smoothing: antialiased;
 }
@@ -293,6 +293,7 @@ label:has(input:focus-visible) {
   padding-left: 0;
   background: transparent;
   color: var(--grey-500);
+  width: 100%;
 }
 
 .button-back:hover {
